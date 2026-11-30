@@ -38,6 +38,8 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - name: List generated pages
+        run: find _site -name '*.html' | sort
       - name: Deploy to the gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
