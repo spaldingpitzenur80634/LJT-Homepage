@@ -5,32 +5,19 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+{% if site.author.googlescholar %}
+  <div class="wordwrap">You can also find my articles on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</div>
 {% endif %}
 
-
-
+{% assign publications = site.publications | sort: "order" %}
+{% for pub in publications %}
+  <div class="list__item">
+    <article class="archive__item">
+      <h2 class="archive__item-title">{{ pub.title }}</h2>
+      <p>{{ pub.authors | replace: "Junteng Liu", "<strong>Junteng Liu</strong>" }}</p>
+      <p><i>{{ pub.venue }}</i>, {{ pub.date | date: "%Y" }}{% if pub.githuburl %} &nbsp;|&nbsp; <a href="{{ pub.githuburl }}">Code</a>{% endif %}</p>
+    </article>
+  </div>
+{% endfor %}
