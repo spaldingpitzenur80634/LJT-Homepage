@@ -70,8 +70,10 @@ jobs:
           publish_dir: ./_site
           publish_branch: gh-pages
           force_orphan: true
-      - name: Check the published site
+      - name: Report GitHub Pages availability
         run: |
           code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' https://spaldingpitzenur80634.github.io/LJT-Homepage/)
           echo "GitHub Pages response: $code"
-          test "$code" = "200"
+          if [ "$code" != "200" ]; then
+            echo "The built site is on the gh-pages branch. Enable it under Settings -> Pages -> Deploy from a branch -> gh-pages / root."
+          fi

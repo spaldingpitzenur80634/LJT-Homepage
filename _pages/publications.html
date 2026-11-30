@@ -17,7 +17,7 @@ author_profile: true
     <article class="archive__item">
       <h2 class="archive__item-title">{{ pub.title }}</h2>
       <p>{{ pub.authors | replace: "Junteng Liu", "<strong>Junteng Liu</strong>" }}</p>
-      <p><i>{{ pub.venue }}</i>, {{ pub.year }}{% if pub.githuburl %} &nbsp;|&nbsp; <a href="{{ pub.githuburl }}">Code</a>{% endif %}</p>
+      <p><i>{{ pub.venue }}</i>{% unless pub.venue contains pub.year %}, {{ pub.year }}{% endunless %}{% if pub.githuburl %} &nbsp;|&nbsp; <a href="{{ pub.githuburl }}">Code</a>{% endif %}</p>
     </article>
   </div>
 {% endfor %}

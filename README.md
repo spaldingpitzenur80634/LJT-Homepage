@@ -17,11 +17,15 @@ Personal academic homepage of **Junteng Liu**, built with the [Academic Pages](h
 | `_publications/` | Structured publication records |
 | `_data/navigation.yml` | Header navigation |
 
-## Building locally
+## Building and publishing
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-The site is built with Jekyll 4 and the gems listed in `Gemfile`. Pushes to `master` trigger the deployment workflow, which builds the site and publishes it to the `gh-pages` branch.
+Pushes to `master` trigger the deployment workflow, which builds the site with Jekyll and publishes the generated site to the `gh-pages` branch.
+
+GitHub Pages serves the site from **Settings → Pages → Deploy from a branch → `gh-pages` / root**, at
+`https://spaldingpitzenur80634.github.io/LJT-Homepage/`. Enabling Pages for a repository is a one-time
+repository-settings action; the workflow itself only builds and publishes the site files.
